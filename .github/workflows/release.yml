@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
       - name: Build wheel and sdist
         run: pip install build && python -m build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: python-dist
           path: dist/
@@ -62,7 +62,7 @@ jobs:
             --add-data "src/geocog/i18n:geocog/i18n" \
             src/geocog/__main__.py
         shell: bash
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.binary }}
@@ -109,7 +109,7 @@ jobs:
           Homepage: https://github.com/kartoza/geocog
           EOF
           dpkg-deb --build pkg geocog_${VERSION}_amd64.deb
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-deb
           path: "*.deb"
@@ -160,7 +160,7 @@ jobs:
           /usr/local/bin/geocog
           EOF
           rpmbuild --define "_topdir $(pwd)/rpmbuild" -bb rpmbuild/SPECS/geocog.spec
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-rpm
           path: rpmbuild/RPMS/**/*.rpm
@@ -221,7 +221,7 @@ jobs:
 
           ARCH=x86_64 ./appimagetool-extracted/AppRun GeoCog.AppDir \
             geocog-${VERSION}-x86_64.AppImage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-appimage
           path: "*.AppImage"
@@ -237,7 +237,7 @@ jobs:
           sed -i "s/^version: .*/version: '${VERSION}'/" snap/snapcraft.yaml
       - uses: snapcore/action-build@v1
         id: build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-snap
           path: ${{ steps.build.outputs.snap }}
@@ -334,7 +334,7 @@ jobs:
             --team-id "$MACOS_NOTARY_TEAM_ID" \
             --password "$MACOS_NOTARY_PASSWORD" --wait
           xcrun stapler staple "$DMG"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-dmg-${{ matrix.arch }}
           path: "*.dmg"
@@ -383,7 +383,7 @@ jobs:
           else
             echo "No WINDOWS_CERT_BASE64 secret — shipping an unsigned MSI."
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-msi
           path: "*.msi"
@@ -409,7 +409,7 @@ jobs:
           VERSION=${GITHUB_REF_NAME#v}
           mkdocs build --strict -f mkdocs.pdf.yml
           cp site/pdf/geocog.pdf geocog-${VERSION}-docs.pdf
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-docs-pdf
           path: "*.pdf"
@@ -428,7 +428,7 @@ jobs:
         run: |
           pip install cyclonedx-bom
           cyclonedx-py environment -o geocog-sbom.json --output-format JSON
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-sbom
           path: geocog-sbom.json
@@ -599,7 +599,7 @@ jobs:
       - name: choco pack
         shell: pwsh
         run: cd packaging/chocolatey; choco pack
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-chocolatey
           path: packaging/chocolatey/*.nupkg

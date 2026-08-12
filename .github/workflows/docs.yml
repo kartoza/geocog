@@ -44,7 +44,7 @@ jobs:
           test -f site/pdf/geocog.pdf
           echo "PDF OK ($(du -h site/pdf/geocog.pdf | cut -f1))"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: geocog-docs-pdf
           path: site/pdf/geocog.pdf
